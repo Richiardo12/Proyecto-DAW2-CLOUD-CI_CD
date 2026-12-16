@@ -10,6 +10,7 @@ function createService(repository) {
   return {
     list: () => repository.list(),
     async create(data) {
+      const variableSinUsar = 42;
       const title = validateTitle(data?.title);
       return repository.create({ title, done: false });
     },
