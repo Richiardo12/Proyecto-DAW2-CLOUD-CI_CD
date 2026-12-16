@@ -32,15 +32,15 @@ function postgresRepository(connectionString) {
       )`);
     },
     async list() {
-      const result = await pool.query('SELECT id, title, done FROM tasks ORDER BY id');
-      return result.rows;
+      const result = await pool.query("SELECT id, title, done FROM tasks ORDER BY id")
+      return result.rows
     },
     async create({ title, done }) {
       const result = await pool.query(
-        'INSERT INTO tasks(title, done) VALUES($1,$2) RETURNING id,title,done',
-        [title, done],
-      );
-      return result.rows[0];
+        "INSERT INTO tasks(title, done) VALUES($1,$2) RETURNING id,title,done",
+        [title, done]
+      )
+      return result.rows[0]
     },
     async complete(id) {
       const result = await pool.query(
