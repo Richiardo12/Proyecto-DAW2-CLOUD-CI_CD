@@ -3,6 +3,7 @@ const assert = require('node:assert/strict');
 const { validateTitle, createService } = require('../../src/taskService');
 const { memoryRepository } = require('../../src/repositories');
 test('rechaza título vacío', () => assert.throws(() => validateTitle('  '), /no vacío/));
+test('rechaza título no textual', () => assert.throws(() => validateTitle(123), /no vacío/));
 test('recorta título y crea tarea', async () => {
   const service = createService(memoryRepository());
   const created = await service.create({ title: '  CI/CD  ' });
