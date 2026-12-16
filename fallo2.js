@@ -1,1 +1,0 @@
-constprueba = 123;
